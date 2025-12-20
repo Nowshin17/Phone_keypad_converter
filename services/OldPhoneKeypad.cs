@@ -21,9 +21,19 @@ public class OldPhoneKeypad
 
             if (ch == KeypadConstants.SendKey) break;
 
+
+            if (ch == KeypadConstants.Pause)
+            {
+                i++;
+                continue;
+            }
+
             if (ch == KeypadConstants.BackSpace)
             {
-                if (output.Length > 0) output.Length -= 1; // removing the last char
+                if (output.Length > 0)
+                {
+                    output.Remove(output.Length - 1, 1); 
+                }
                 i++;
                 continue;
             }
@@ -35,14 +45,7 @@ public class OldPhoneKeypad
                 continue;
             }
 
-            //  ignore real spaces
-            if (ch == KeypadConstants.Pause)
-            {
-                i++;
-                continue;
-            }
 
-            // Count repeated presses
             int count = 0;
             while (i < input.Length && input[i] == ch)
             {
