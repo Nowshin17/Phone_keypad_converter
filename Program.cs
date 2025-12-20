@@ -15,13 +15,13 @@ public class Program
             Console.Write("Input: ");
             string input = Console.ReadLine();
             
-            //if User wannts to quit the system
+           
             if (string.IsNullOrEmpty(input) || input.ToLower() == "exit")
             {
                 break;
             }
             
-            //here I am validating all the invalid inputs
+           
             string validationError = _inputValidator.ValidateInput(input);
             if (validationError != null)
             {
