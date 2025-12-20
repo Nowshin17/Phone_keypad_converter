@@ -2,10 +2,9 @@ using System;
 using System.Text;
 using core;
 
-public class OldPhoneKeypad
+public class OldPhoneKeypad : IOldPhoneKeypad
 {
-
-    public static string OldPhonePad(string input)
+    public string OldPhonePad(string input)
     {
         if (input == null)
         {

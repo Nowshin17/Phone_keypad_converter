@@ -5,6 +5,7 @@ using core;
 public class Program
 {
     private static readonly IInputValidator _inputValidator = new InputValidator();
+    private static readonly IOldPhoneKeypad _oldPhoneKeypad = new OldPhoneKeypad();
     
     public static void Main()
     {
@@ -29,7 +30,7 @@ public class Program
                 continue;
             }
             
-            string result = OldPhoneKeypad.OldPhonePad(input);
+            string result = _oldPhoneKeypad.OldPhonePad(input);
             Console.WriteLine($"Output: {result}");
             Console.WriteLine();
         }
