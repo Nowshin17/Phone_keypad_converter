@@ -275,34 +275,14 @@ Output: B
 
 Input: exit
 ```
-
-### Troubleshooting:
-- **"dotnet: command not found"**: Install .NET SDK from [dotnet.microsoft.com](https://dotnet.microsoft.com/download)
-- **Build errors**: Ensure you're in the project root directory
-- **Permission denied**: On Linux/Mac, you may need `chmod +x bin/Debug/net10.0/CodingChallenge`
-
----
-
-========================================
 ###  Test Run Summary
-========================================
+
 ### Troubleshooting:
 - **"dotnet: command not found"**: Install .NET SDK from [dotnet.microsoft.com](https://dotnet.microsoft.com/download)
 - **Build errors**: Ensure you're in the project root directory
 - **Permission denied**: On Linux/Mac, you may need `chmod +x bin/Debug/net10.0/CodingChallenge`
 
 ---
-
-========================================
-###  Test Run Summary
-========================================
-### Troubleshooting:
-- **"dotnet: command not found"**: Install .NET SDK from [dotnet.microsoft.com](https://dotnet.microsoft.com/download)
-- **Build errors**: Ensure you're in the project root directory
-- **Permission denied**: On Linux/Mac, you may need `chmod +x bin/Debug/net10.0/CodingChallenge`
-
----
-
 
 ## Test Report
 
@@ -313,3 +293,5 @@ Input: exit
 - **Result**: SUCCEEDED  
 - **Test Execution Time**: 0.05s (54ms)  
 - **Total Time (including build)**: 1.08s (1082ms)
+
+---
