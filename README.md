@@ -17,6 +17,8 @@ A C# console application that converts old phone keypad input sequences into tex
 -  **Alphabetic characters are not allowed**
 - Only valid keypad characters (0-9, *, #, space) are accepted
 - Empty input or null input will result in an error
+- **Button 1**: Contains special characters: &'( 
+- **Button 0**: Outputs a space character when pressed
 
 ### Example Valid Inputs:
 ```
@@ -33,7 +35,7 @@ A C# console application that converts old phone keypad input sequences into tex
 
 | Button | Letters/Function |
 |--------|------------------|
-| 1| &'( |
+| 1 | &'( |
 | 2 | ABC |
 | 3 | DEF |
 | 4 | GHI |
@@ -57,8 +59,6 @@ A C# console application that converts old phone keypad input sequences into tex
   - Example: `22` → **B** (second letter)
   - Example: `222` → **C** (third letter)
   - Example: `2222` → **A** (cycles back to first letter)
-- **Button 1**: Contains special characters: &'( 
-- **Button 0**: Outputs a space character when pressed
 
 ### Space (` `) - Reset Functionality:
 - A **space character acts as a pause** that **resets the sequence**
@@ -96,11 +96,9 @@ Processing:
 - # → Send/End
 Output: "HELLO"
 ```
-
 ---
 
 ## 4. Input/Output Examples
-
 
 ### Example 1:
 ```
@@ -114,7 +112,6 @@ Explanation:
 - 555 = L (5 three times again, sequence reset)
 - 666 = O (6 three times = third letter of MNO)
 ```
-
 ### Example 2:
 ```
 Input:  "8 88777444666*664#"
@@ -131,46 +128,39 @@ Explanation:
 
 ```
 
-
-```
-Input:  "8 88777444666*664#"
-Output: "TURING"
-Explanation:
-- 8 = T
-- [space] = Reset
-- 88 = U  
-- 777 = R
-- 444 = I
-- 666 = N
-- * = Backspace (removes N)
-- 664 = G (6 twice = M, then 4 once = G, but since we need G and backspace removed N, maybe it's parsed differently)
-Note: This example demonstrates complex sequence handling with pauses and backspace
-
 ---
 
 ## 5. Project Structure
 
 ```
 CodingChallenge/
-├── Program.cs                    # Main entry point and console interface
-├── CodingChallenge.csproj        # Project configuration file
 ├── CodingChallenge.sln           # Solution file
+├── prompt.md                     # Development documentation (ChatGPT prompts used for code optimization)
 │
-├── services/
-│   ├── OldPhoneKeypad.cs         # Core conversion logic (OldPhonePad method)
-│   └── InputValidator.cs         # Input validation service
+├── CodingChallenge.ConsoleApp/   # Main console application project
+│   ├── Program.cs                # Main entry point and console interface
+│   ├── CodingChallenge.ConsoleApp.csproj  # Project configuration file
+│   │
+│   ├── core/
+│   │   ├── const/
+│   │   │   └── KeypadConstants.cs  # Keypad mappings and constants (1-9 letters, special keys)
+│   │   └── OldPhoneKeypad.cs       # Core conversion logic (OldPhonePad method)
+│   │
+│   ├── interface/
+│   │   ├── IInputValidator.cs      # Validation interface contract
+│   │   └── IOldPhoneKeypad.cs      # Keypad interface contract
+│   │
+│   ├── Validation/
+│   │   ├── ErrorMessages.cs        # Error message constants
+│   │   └── InputValidator.cs       # Input validation service
+│   │
+│   └── bin/                       # Compiled output (Debug/Release)
+│       └── Debug/
+│           └── net10.0/
+│               └── CodingChallenge.ConsoleApp  # Executable file
 │
-├── core/
-│   ├── KeypadConstants.cs        # Keypad mappings and constants (1-9 letters, special keys)
-│   └── ErrorMessages.cs          # Error message constants
-│
-├── interface/
-│   └── IInputValidator.cs        # Validation interface contract
-│
-└── bin/                          # Compiled output (Debug/Release)
-    └── Debug/
-        └── net10.0/
-            └── CodingChallenge   # Executable file
+└── CodingChallenge.Tests/         # Unit tests project
+    └── OldPhoneKeypadTests.cs     # Test cases
 ```
 
 ### Key Files:
@@ -179,6 +169,7 @@ CodingChallenge/
 - **InputValidator.cs**: Validates input according to rules
 - **KeypadConstants.cs**: Defines keypad button mappings (1-9 letters, special keys)
 - **ErrorMessages.cs**: Centralized error messages
+- **prompt.md**: Documentation of the development process, I have used multipple Ai tool(ChatGPT,cursor), here including all  prompts used to optimize and refine the code implementation
 
 ---
 
@@ -218,7 +209,7 @@ User Input → InputValidator.ValidateInput() → Error Message (if invalid)
 Input: "33"           → Error: "Need to end with #"
 Input: "*33#"         → Error: "Input cannot start with *"
 Input: "33a#"         → Error: "Alphabetic number is not valid"
-Input: null            → Error: "Input cannot be null"
+Input: null           → Error: "Input cannot be null"
 ```
 
 ---
