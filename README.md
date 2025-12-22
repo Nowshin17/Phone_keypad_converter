@@ -17,8 +17,6 @@ A C# console application that converts old phone keypad input sequences into tex
 -  **Alphabetic characters are not allowed**
 - Only valid keypad characters (0-9, *, #, space) are accepted
 - Empty input or null input will result in an error
-- **Button 1**: Contains special characters: &'( 
-- **Button 0**: Outputs a space character when pressed
 
 ### Example Valid Inputs:
 ```
@@ -46,6 +44,7 @@ A C# console application that converts old phone keypad input sequences into tex
 | 9 | WXYZ |
 | 0 | Space character (outputs a space) |
 | * | Backspace (removes last character) |
+|   | space character acts as a resets the sequence|
 | # | Send (terminates input and returns result) |
 
 ---
@@ -90,10 +89,10 @@ Processing:
 - 44 → H (4 pressed twice = second letter of GHI)
 - 33 → E (3 pressed twice = second letter of DEF)
 - 555 → L (5 pressed three times = third letter of JKL)
-- [space] → Pause/Reset sequence
+- [space] → Reset sequence
 - 555 → L (5 pressed three times again, sequence reset)
 - 666 → O (6 pressed three times = third letter of MNO)
-- # → Send/End
+- # → End
 Output: "HELLO"
 ```
 ---
@@ -108,7 +107,7 @@ Explanation:
 - 44 = H (4 twice = second letter of GHI)
 - 33 = E (3 twice = second letter of DEF)
 - 555 = L (5 three times = third letter of JKL)
-- [space] = Pause/Reset
+- [space] = Reset
 - 555 = L (5 three times again, sequence reset)
 - 666 = O (6 three times = third letter of MNO)
 ```
@@ -118,7 +117,7 @@ Input:  "8 88777444666*664#"
 Output: "TURING"
 Explanation:
 - 8 = T (8 once = first letter of TUV)
-- [space] = Pause/Reset (allows pressing 8 again)
+- [space] = Reset (allows pressing 8 again)
 - 88 = U (8 twice = second letter of TUV)
 - 777 = R (7 three times = third letter of PQRS)
 - 444 = I (4 three times = third letter of GHI)
@@ -134,8 +133,7 @@ Explanation:
 
 ```
 CodingChallenge/
-├── CodingChallenge.sln           # Solution file
-├── prompt.md                     # Development documentation (ChatGPT prompts used for code optimization)
+├── prompt.md                     # Ai prompt documentation 
 │
 ├── CodingChallenge.ConsoleApp/   # Main console application project
 │   ├── Program.cs                # Main entry point and console interface
@@ -144,7 +142,7 @@ CodingChallenge/
 │   ├── core/
 │   │   ├── const/
 │   │   │   └── KeypadConstants.cs  # Keypad mappings and constants (1-9 letters, special keys)
-│   │   └── OldPhoneKeypad.cs       # Core conversion logic (OldPhonePad method)
+│   │   └── OldPhoneKeypad.cs       # Core conversion logic (OldPhonePad method) and Solution file
 │   │
 │   ├── interface/
 │   │   ├── IInputValidator.cs      # Validation interface contract
@@ -223,7 +221,7 @@ Input: null           → Error: "Input cannot be null"
 
 ### Step 1: Clone the Repository
 ```bash
-git clone <repository-url>
+git clone https://github.com/Nowshin17/Phone_keypad_converter.git
 cd CodingChallenge
 ```
 
@@ -286,13 +284,35 @@ Input: exit
 ---
 
 ========================================
-Test Run Summary
+###  Test Run Summary
+========================================
+### Troubleshooting:
+- **"dotnet: command not found"**: Install .NET SDK from [dotnet.microsoft.com](https://dotnet.microsoft.com/download)
+- **Build errors**: Ensure you're in the project root directory
+- **Permission denied**: On Linux/Mac, you may need `chmod +x bin/Debug/net10.0/CodingChallenge`
+
+---
+
+========================================
+###  Test Run Summary
+========================================
+### Troubleshooting:
+- **"dotnet: command not found"**: Install .NET SDK from [dotnet.microsoft.com](https://dotnet.microsoft.com/download)
+- **Build errors**: Ensure you're in the project root directory
+- **Permission denied**: On Linux/Mac, you may need `chmod +x bin/Debug/net10.0/CodingChallenge`
+
+---
+
+
+========================================
+###  Test Run Report
 ========================================
 Total Tests: 1
 Passed: 1
 Failed: 0
 Skipped: 0
-Result: ✅ SUCCEEDED
+Result: SUCCEEDED
 Test Execution Time: 0.05s (54ms)
 Total Time (including build): 1.08s (1082ms)
+========================================
 ========================================
