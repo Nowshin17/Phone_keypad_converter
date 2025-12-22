@@ -304,15 +304,12 @@ Input: exit
 ---
 
 
-========================================
-###  Test Run Report
-========================================
-Total Tests: 1
-Passed: 1
-Failed: 0
-Skipped: 0
-Result: SUCCEEDED
-Test Execution Time: 0.05s (54ms)
-Total Time (including build): 1.08s (1082ms)
-========================================
-========================================
+## Test Report
+
+- **Total Tests**: 1  
+- **Passed**: 1  
+- **Failed**: 0  
+- **Skipped**: 0  
+- **Result**: SUCCEEDED  
+- **Test Execution Time**: 0.05s (54ms)  
+- **Total Time (including build)**: 1.08s (1082ms)
