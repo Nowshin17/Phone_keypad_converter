@@ -1,8 +1,7 @@
-namespace core
+namespace CodingChallenge.ConsoleApp.Interfaces;
+
+public interface IInputValidator
 {
-    public interface IInputValidator
-    {
-        string? ValidateInput(string input);
-    }
+    string? ValidateInput(string input);
 }
 

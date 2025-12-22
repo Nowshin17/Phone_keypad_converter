@@ -1,35 +1,35 @@
 using System;
+using CodingChallenge.ConsoleApp.Interfaces;
 
-namespace core
+namespace CodingChallenge.ConsoleApp.Validation;
+
+public class InputValidator : IInputValidator
 {
-    public class InputValidator : IInputValidator
+    public string? ValidateInput(string input)
     {
-        public string? ValidateInput(string input)
+      
+        if (input == null)
         {
-          
-            if (input == null)
-            {
-                return ErrorMessages.InputIsNull;
-            }
-            
-           
-            if (string.IsNullOrEmpty(input) || !input.EndsWith("#"))
-            {
-                return ErrorMessages.MustEndWithHash;
-            }
-            
-            
-    
-            foreach (char ch in input)
-            {
-                if (char.IsLetter(ch))
-                {
-                    return ErrorMessages.AlphabeticNotValid;
-                }
-            }
-            
-            return null; 
+            return ErrorMessages.InputIsNull;
         }
+        
+       
+        if (string.IsNullOrEmpty(input) || !input.EndsWith("#"))
+        {
+            return ErrorMessages.MustEndWithHash;
+        }
+        
+        
+
+        foreach (char ch in input)
+        {
+            if (char.IsLetter(ch))
+            {
+                return ErrorMessages.AlphabeticNotValid;
+            }
+        }
+        
+        return null; 
     }
 }
 

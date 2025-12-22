@@ -1,4 +1,5 @@
-using core;
+using CodingChallenge.ConsoleApp.Core;
+using CodingChallenge.ConsoleApp.Interfaces;
 
 namespace CodingChallenge.Tests;
 

@@ -1,4 +1,4 @@
-namespace core;
+namespace CodingChallenge.ConsoleApp.Interfaces;
 
 public interface IOldPhoneKeypad
 {

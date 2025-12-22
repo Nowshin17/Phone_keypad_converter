@@ -1,5 +1,6 @@
-﻿using System;
-using core;
+﻿using CodingChallenge.ConsoleApp.Core;
+using CodingChallenge.ConsoleApp.Interfaces;
+using CodingChallenge.ConsoleApp.Validation;
 
 public class Program
 {

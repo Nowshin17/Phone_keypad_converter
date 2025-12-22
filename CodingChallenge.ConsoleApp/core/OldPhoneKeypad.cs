@@ -1,6 +1,8 @@
-using System;
 using System.Text;
-using core;
+using CodingChallenge.ConsoleApp.Core.Const;
+using CodingChallenge.ConsoleApp.Interfaces;
+
+namespace CodingChallenge.ConsoleApp.Core;
 
 public class OldPhoneKeypad : IOldPhoneKeypad
 {
@@ -10,7 +12,7 @@ public class OldPhoneKeypad : IOldPhoneKeypad
         {
             throw new ArgumentNullException(nameof(input), "Input cannot be null");
         }
-        
+
         var output = new StringBuilder();
         int i = 0;
 
@@ -31,7 +33,7 @@ public class OldPhoneKeypad : IOldPhoneKeypad
             {
                 if (output.Length > 0)
                 {
-                    output.Remove(output.Length - 1, 1); 
+                    output.Remove(output.Length - 1, 1);
                 }
                 i++;
                 continue;
@@ -57,10 +59,9 @@ public class OldPhoneKeypad : IOldPhoneKeypad
                 int index = (count - 1) % letters.Length;
                 output.Append(letters[index]);
             }
-           
+
         }
 
         return output.ToString();
     }
 }
-
