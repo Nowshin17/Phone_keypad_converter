@@ -1,7 +1,7 @@
 # Prompt Documentation
-I have Used multiple Ai tool for optimize my code ex chatGPT, cussor. Here are all my Prompt: 
+I have used multiple Ai tool to optimize my code ex: chatGPT, cursor. Here are all my Prompts: 
 
-Prompt 1 — Initial idea to train AI tool
+Prompt 1 — Initial idea to train the AI tool
 
  I will take input a string (consisting of digits from 1 to 9). Every letter of the string will convert to a letter based on phone keypad rules.
 
@@ -94,6 +94,7 @@ Update README file with:
 	5.	Project structure
 	6.	Error handling
 	7.	Instruction how user can run the project (Git + C# run in an editor)
+	⸻
 
 Prompt 9 — Improvement
 

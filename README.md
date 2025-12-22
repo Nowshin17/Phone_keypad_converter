@@ -138,23 +138,19 @@ CodingChallenge/
 │   ├── Program.cs                # Main entry point and console interface
 │   ├── CodingChallenge.ConsoleApp.csproj  # Project configuration file
 │   │
-│   ├── core/
-│   │   ├── const/
+│   ├── Core/
+│   │   ├── Const/
 │   │   │   └── KeypadConstants.cs  # Keypad mappings and constants (1-9 letters, special keys)
-│   │   └── OldPhoneKeypad.cs       # Core conversion logic (OldPhonePad method) and Solution file
+│   │   └── OldPhoneKeypad.cs       # Core conversion logic (OldPhonePad method) and main solution file
 │   │
 │   ├── interface/
 │   │   ├── IInputValidator.cs      # Validation interface contract
 │   │   └── IOldPhoneKeypad.cs      # Keypad interface contract
 │   │
 │   ├── Validation/
-│   │   ├── ErrorMessages.cs        # Error message constants
-│   │   └── InputValidator.cs       # Input validation service
-│   │
-│   └── bin/                       # Compiled output (Debug/Release)
-│       └── Debug/
-│           └── net10.0/
-│               └── CodingChallenge.ConsoleApp  # Executable file
+│       ├── ErrorMessages.cs        # Error message constants
+│       └── InputValidator.cs       # Input validation service
+│   
 │
 └── CodingChallenge.Tests/         # Unit tests project
     └── OldPhoneKeypadTests.cs     # Test cases
