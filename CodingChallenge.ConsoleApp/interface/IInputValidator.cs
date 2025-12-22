@@ -2,7 +2,7 @@ namespace core
 {
     public interface IInputValidator
     {
-        string ValidateInput(string input);
+        string? ValidateInput(string input);
     }
 }
 

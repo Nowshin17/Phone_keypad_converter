@@ -33,18 +33,18 @@ A C# console application that converts old phone keypad input sequences into tex
 
 | Button | Letters/Function |
 |--------|------------------|
-| **1** | &'( |
-| **2** | ABC |
-| **3** | DEF |
-| **4** | GHI |
-| **5** | JKL |
-| **6** | MNO |
-| **7** | PQRS |
-| **8** | TUV |
-| **9** | WXYZ |
-| **0** | Space character (outputs a space) |
-| **\*** | Backspace (removes last character) |
-| **#** | Send (terminates input and returns result) |
+| 1| &'( |
+| 2 | ABC |
+| 3 | DEF |
+| 4 | GHI |
+| 5 | JKL |
+| 6 | MNO |
+| 7 | PQRS |
+| 8 | TUV |
+| 9 | WXYZ |
+| 0 | Space character (outputs a space) |
+| * | Backspace (removes last character) |
+| # | Send (terminates input and returns result) |
 
 ---
 
@@ -83,7 +83,7 @@ A C# console application that converts old phone keypad input sequences into tex
 - Returns the final converted text output
 - Processing stops when `#` is encountered
 
-### Complete Flow Example:
+### Complete Flow:
 ```
 Input: "4433555 555666#"
 Processing:
@@ -128,10 +128,10 @@ Explanation:
 - 666 = N (6 three times = third letter of MNO)
 - * = Backspace removes the last character (N)
 - 664 = After backspace, 6 twice = M, then 4 once = G
-Note: This demonstrates pause/reset functionality and backspace usage
+
 ```
 
-Actually, let me provide a simpler explanation that matches the expected behavior:
+
 ```
 Input:  "8 88777444666*664#"
 Output: "TURING"

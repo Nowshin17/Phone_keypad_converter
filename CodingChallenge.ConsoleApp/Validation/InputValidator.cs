@@ -4,7 +4,7 @@ namespace core
 {
     public class InputValidator : IInputValidator
     {
-        public string ValidateInput(string input)
+        public string? ValidateInput(string input)
         {
           
             if (input == null)

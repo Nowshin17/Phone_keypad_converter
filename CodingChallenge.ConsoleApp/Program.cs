@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Linq;
 using core;
 
 public class Program
@@ -14,16 +13,14 @@ public class Program
         while (true)
         {
             Console.Write("Input: ");
-            string input = Console.ReadLine();
+            string? input = Console.ReadLine();
             
-           
-            if (string.IsNullOrEmpty(input) || input.ToLower() == "exit")
+            if (input == null || string.IsNullOrEmpty(input) || input.ToLower() == "exit")
             {
                 break;
             }
             
-           
-            string validationError = _inputValidator.ValidateInput(input);
+            string? validationError = _inputValidator.ValidateInput(input);
             if (validationError != null)
             {
                 Console.WriteLine($"Error: {validationError}");
