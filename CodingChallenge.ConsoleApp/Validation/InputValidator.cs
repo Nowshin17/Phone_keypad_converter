@@ -18,11 +18,6 @@ namespace core
                 return ErrorMessages.MustEndWithHash;
             }
             
-        
-            if (input.StartsWith("*"))
-            {
-                return ErrorMessages.CannotStartWithAsterisk;
-            }
             
     
             foreach (char ch in input)

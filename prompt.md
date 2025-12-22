@@ -67,7 +67,6 @@ Prompt 5 — Add input validation from user input
 Take input from user and validate accordingly:
 	1.	Input should end with "#" otherwise show error message: “Need to end with #”
 	2.	Input will only take numeric numbers, special characters, and space. If alphabetic letters exist, show error: “Alphabetic number is not valid”
-	3.	User cannot input where input starts with "*"
 
 ⸻
 

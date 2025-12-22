@@ -275,6 +275,7 @@ Output: B
 
 Input: exit
 ```
+
 ###  Test Run Summary
 
 ### Troubleshooting:
@@ -282,16 +283,15 @@ Input: exit
 - **Build errors**: Ensure you're in the project root directory
 - **Permission denied**: On Linux/Mac, you may need `chmod +x bin/Debug/net10.0/CodingChallenge`
 
----
 
 ## Test Report
 
-- **Total Tests**: 1  
-- **Passed**: 1  
+- **Total Tests**: 40 
+- **Passed**: 40  
 - **Failed**: 0  
 - **Skipped**: 0  
 - **Result**: SUCCEEDED  
-- **Test Execution Time**: 0.05s (54ms)  
-- **Total Time (including build)**: 1.08s (1082ms)
+- **Test Execution Time**: 0.04s 
+- **Total Time (including build)**: 0.8s 
 
 ---
