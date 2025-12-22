@@ -13,7 +13,6 @@ A C# console application that converts old phone keypad input sequences into tex
 
 ### Input Rules:
 -  Input **must end with `#`** (send key)
--  Input **cannot start with `*`** (backspace)
 -  **Alphabetic characters are not allowed**
 - Only valid keypad characters (0-9, *, #, space) are accepted
 - Empty input or null input will result in an error
